@@ -6,10 +6,10 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT, and MAY are to be interpreted 
 
 ## Project
 
-This repository builds a static OpenSpec tutorial guide with Astro and TypeScript, verifies it with Vitest, and publishes it manually from a deployment branch at `https://leandjb.github.io/openspec-tutorial/`.
+This repository builds a static OpenSpec tutorial guide with Astro and TypeScript, verifies it with Vitest, and publishes it through GitHub Actions to `https://leandjb.github.io/openspec-tutorial/`.
 
 - `base-openspec.html` is a read-only migration reference. It MUST NOT be modified.
-- The production build MUST remain static. No server runtime, backend, Docker service, or deployment automation is part of this project.
+- The production build MUST remain static. No server runtime, backend, or Docker service is part of this project.
 - Normative artifacts MUST be written in English.
 
 ## Commands
