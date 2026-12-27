@@ -1,0 +1,58 @@
+---
+import type { RichText as RichTextBlock } from '../../content/guide/types';
+import RichText from './RichText.astro';
+
+type OriginTone = 'command' | 'manual' | 'none';
+
+interface InventoryRow {
+  readonly path: string;
+  readonly purpose: RichTextBlock;
+  readonly generatedText: string;
+  readonly generatedTone: OriginTone;
+  readonly modifiedText: string;
+  readonly modifiedTone: OriginTone;
+}
+
+interface Props {
+  readonly title: string;
+  readonly subtitle: RichTextBlock;
+  readonly columns: {
+    readonly path: string;
+    readonly purpose: string;
+    readonly generated: string;
+    readonly modified: string;
+  };
+  readonly rows: readonly InventoryRow[];
+}
+
+const { title, subtitle, columns, rows } = Astro.props;
+---
+
+<section class="inventory-section" aria-labelledby="inventory-title">
+  <h2 class="section-title" id="inventory-title">{title}</h2>
+  <p class="section-sub"><RichText fragments={subtitle} /></p>
+  <div class="inventory-list">
+    <div class="inventory-row header" aria-hidden="true">
+      <div>{columns.path}</div>
+      <div>{columns.purpose}</div>
+      <div>{columns.generated}</div>
+      <div>{columns.modified}</div>
+    </div>
+    {
+      rows.map((row) => (
+        <div class="inventory-row">
+          <code class="inventory-path">{row.path}</code>
+          <p class="inventory-purpose"><RichText fragments={row.purpose} /></p>
+          <div class="inventory-meta">
+            <span class="inventory-meta-label">{columns.generated}</span>
+            <span class="inventory-meta-value" data-tone={row.generatedTone}>{row.generatedText}</span>
+          </div>
+          <div class="inventory-meta">
+            <span class="inventory-meta-label">{columns.modified}</span>
+            <span class="inventory-meta-value" data-tone={row.modifiedTone}>{row.modifiedText}</span>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>

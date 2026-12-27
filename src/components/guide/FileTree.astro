@@ -1,0 +1,55 @@
+---
+import type { TreeEntryChange } from '../../domain/guide';
+import type { GuideTreePanel } from '../../lib/guide-view';
+
+interface Props {
+  readonly title: string;
+  readonly regionLabel: string;
+  readonly legend: Readonly<Record<TreeEntryChange | 'directory', string>>;
+  readonly comments: Readonly<Record<string, string>>;
+  readonly emptyLabels: Readonly<Record<string, string>>;
+  readonly panels: readonly GuideTreePanel[];
+}
+
+const { title, regionLabel, legend, comments, emptyLabels, panels } = Astro.props;
+const legendEntries = (Object.entries(legend) as [TreeEntryChange | 'directory', string][]).filter(
+  ([key]) => key !== 'unchanged',
+);
+---
+
+<section class="tree-card" aria-label={regionLabel} data-tree-panels>
+  <div class="tree-header">
+    <span class="tree-title">{title}</span>
+  </div>
+  {
+    panels.map((panel) => (
+      <div class="tree-body" data-tree-panel data-tree-key={panel.treeKey} hidden={!panel.selected}>
+        <ul class="tree-entries">
+          {panel.entries.map((entry) => (
+            <li
+              class="tree-entry"
+              data-kind={entry.kind}
+              data-change={entry.change}
+              style={`--tree-depth: ${entry.depth}`}
+            >
+              <code class="tree-path">{entry.path}</code>
+              {entry.change !== 'unchanged' && <span class="tree-change">{legend[entry.change]}</span>}
+              {entry.commentKey !== undefined && <span class="tree-comment">{comments[entry.commentKey]}</span>}
+              {entry.emptyLabelKey !== undefined && <span class="tree-empty">{emptyLabels[entry.emptyLabelKey]}</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+  <ul class="tree-legend">
+    {
+      legendEntries.map(([key, label]) => (
+        <li>
+          <span class="legend-dot" data-change={key}></span>
+          {label}
+        </li>
+      ))
+    }
+  </ul>
+</section>

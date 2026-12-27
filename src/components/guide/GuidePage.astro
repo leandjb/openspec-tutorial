@@ -1,0 +1,208 @@
+---
+import type { GuideContent } from '../../content/guide/types';
+import {
+  DELTA_OPERATIONS,
+  INVENTORY,
+  PHASES,
+  ROUTES,
+  resolveCommandText,
+  resolveOriginText,
+} from '../../domain/guide';
+import type { InventoryOrigin, WorkflowGuide } from '../../domain/guide';
+import { createGuideView } from '../../lib/guide-view';
+import type { LocaleSwitcherItem, LocalizedRouteMetadata } from '../../lib/localized-routes';
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import Cheatsheet from './Cheatsheet.astro';
+import CommandNaming from './CommandNaming.astro';
+import FilesInventory from './FilesInventory.astro';
+import FileTree from './FileTree.astro';
+import FlowCards from './FlowCards.astro';
+import FlowStrip from './FlowStrip.astro';
+import Header from './Header.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import PhaseDetail from './PhaseDetail.astro';
+import ProfileSelector from './ProfileSelector.astro';
+import RichText from './RichText.astro';
+import SpecGuide from './SpecGuide.astro';
+
+interface Props {
+  readonly content: GuideContent;
+  readonly guide: WorkflowGuide;
+  readonly metadata: LocalizedRouteMetadata;
+  readonly languageSwitcherItems: readonly LocaleSwitcherItem[];
+}
+
+const { content, guide, metadata, languageSwitcherItems } = Astro.props;
+const view = createGuideView(guide);
+
+const profileOptions = view.profileControls.map((control) => ({
+  profile: control.profile,
+  hint: content.profiles.options[control.profile].hint,
+  selected: control.selected,
+}));
+
+const detailPanels = view.phasePanels.map((panel) => ({
+  phase: panel.phase,
+  content: content.detail.phases[panel.phase.id],
+  selected: panel.selected,
+}));
+
+const routeCards = ROUTES.map((route) => {
+  const routeContent = content.routes.items[route.id];
+
+  return {
+    title: routeContent.title,
+    when: routeContent.when,
+    note: routeContent.note,
+    profile: route.profile,
+    steps: route.steps.map((phaseId) => ({
+      label: resolveCommandText({ kind: 'phase', phaseId }),
+      optional: PHASES.find((phase) => phase.id === phaseId)?.optional ?? false,
+    })),
+  };
+});
+
+function originView(origin: InventoryOrigin) {
+  const commandText = resolveOriginText(origin);
+
+  if (commandText !== null) {
+    return { text: commandText, tone: 'command' as const };
+  }
+
+  return origin.kind === 'manual'
+    ? { text: content.inventory.origins.manual, tone: 'manual' as const }
+    : { text: content.inventory.origins.none, tone: 'none' as const };
+}
+
+const inventoryRows = INVENTORY.map((entry) => {
+  const generated = originView(entry.generatedBy);
+  const modified = originView(entry.modifiedBy);
+
+  return {
+    path: entry.path,
+    purpose: content.inventory.entries[entry.id].purpose,
+    generatedText: generated.text,
+    generatedTone: generated.tone,
+    modifiedText: modified.text,
+    modifiedTone: modified.tone,
+  };
+});
+
+const deltaOperations = DELTA_OPERATIONS.map((operation) => {
+  const operationContent = content.specs.delta.operations[operation];
+
+  return {
+    operation,
+    heading: operationContent.heading,
+    title: operationContent.title,
+    description: operationContent.description,
+    warning: operationContent.warning,
+  };
+});
+
+const mergeRows = DELTA_OPERATIONS.map((operation) => ({
+  operation,
+  description: content.specs.merge.rows[operation],
+}));
+
+const cheatsheetItems = content.cheatsheet.items.map((item) => ({
+  when: item.when,
+  note: item.note,
+  commandText: resolveCommandText(item.command),
+}));
+---
+
+<GuideLayout
+  content={content}
+  stylesheetHref={view.stylesheetHref}
+  canonical={metadata.canonical}
+  alternates={metadata.alternates}
+>
+  <div class="wrap" data-guide>
+    <Header
+      eyebrow={content.header.eyebrow}
+      titleLines={content.header.titleLines}
+      lede={content.header.lede}
+    />
+    <LanguageSwitcher label={content.localeSwitcher.label} items={languageSwitcherItems} />
+    <main id="guide-main">
+      <ProfileSelector
+        label={content.profiles.label}
+        groupLabel={content.accessibility.profileControls}
+        options={profileOptions}
+      />
+      <CommandNaming
+        title={content.commandNaming.title}
+        body={content.commandNaming.body}
+        columns={content.commandNaming.columns}
+        unavailable={content.commandNaming.unavailable}
+        phases={PHASES}
+      />
+      <FlowStrip
+        title={content.flow.title}
+        subtitle={content.flow.subtitle}
+        optionalBadge={content.flow.optionalBadge}
+        keyHints={content.flow.keyHints}
+        controlsLabel={content.accessibility.phaseControls}
+        controls={view.phaseControls}
+      />
+      <div class="detail">
+        <PhaseDetail
+          regionLabel={content.accessibility.phaseDetail}
+          metaLabels={content.detail.metaLabels}
+          doesLabel={content.detail.doesLabel}
+          doesNotLabel={content.detail.doesNotLabel}
+          panels={detailPanels}
+        />
+        <FileTree
+          title={content.tree.title}
+          regionLabel={content.accessibility.fileTree}
+          legend={content.tree.legend}
+          comments={content.tree.comments}
+          emptyLabels={content.tree.emptyLabels}
+          panels={view.treePanels}
+        />
+      </div>
+      <FlowCards
+        title={content.routes.title}
+        subtitle={content.routes.subtitle}
+        cards={routeCards}
+      />
+      <FilesInventory
+        title={content.inventory.title}
+        subtitle={content.inventory.subtitle}
+        columns={content.inventory.columns}
+        rows={inventoryRows}
+      />
+      <SpecGuide
+        title={content.specs.title}
+        subtitle={content.specs.subtitle}
+        main={content.specs.main}
+        delta={{
+          title: content.specs.delta.title,
+          path: content.specs.delta.path,
+          description: content.specs.delta.description,
+          operations: deltaOperations,
+        }}
+        merge={{ label: content.specs.merge.label, rows: mergeRows }}
+        format={content.specs.format}
+      />
+      <Cheatsheet
+        title={content.cheatsheet.title}
+        subtitle={content.cheatsheet.subtitle}
+        items={cheatsheetItems}
+      />
+    </main>
+    <footer class="guide-footer"><RichText fragments={content.footer.text} /></footer>
+  </div>
+</GuideLayout>
+
+<script>
+  import { GuideController } from '../../lib/guide-controller';
+
+  const root = document.querySelector<HTMLElement>('[data-guide]');
+
+  if (root !== null) {
+    new GuideController(root).connect();
+  }
+</script>

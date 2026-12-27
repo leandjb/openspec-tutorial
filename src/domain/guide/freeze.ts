@@ -1,0 +1,11 @@
+export function deepFreeze<T>(value: T): T {
+  if (value !== null && typeof value === 'object') {
+    for (const nested of Object.values(value as Record<string, unknown>)) {
+      deepFreeze(nested);
+    }
+
+    Object.freeze(value);
+  }
+
+  return value;
+}

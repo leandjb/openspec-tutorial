@@ -1,0 +1,21 @@
+---
+import type { RichText } from '../../content/guide/types';
+
+interface Props {
+  readonly fragments: RichText;
+}
+
+const { fragments } = Astro.props;
+---
+
+{
+  fragments.map((fragment) =>
+    fragment.kind === 'code' ? (
+      <code>{fragment.value}</code>
+    ) : fragment.kind === 'emphasis' ? (
+      <em>{fragment.value}</em>
+    ) : (
+      <span>{fragment.value}</span>
+    ),
+  )
+}

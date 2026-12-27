@@ -1,0 +1,34 @@
+---
+import type { Profile } from '../../domain/guide';
+
+interface ProfileOption {
+  readonly profile: Profile;
+  readonly hint: string;
+  readonly selected: boolean;
+}
+
+interface Props {
+  readonly label: string;
+  readonly groupLabel: string;
+  readonly options: readonly ProfileOption[];
+}
+
+const { label, groupLabel, options } = Astro.props;
+---
+
+<div class="profile" role="group" aria-label={groupLabel} data-profile-controls>
+  <span class="profile-label">{label}</span>
+  {
+    options.map((option) => (
+      <button
+        type="button"
+        class="profile-button"
+        data-profile={option.profile}
+        aria-pressed={option.selected ? 'true' : 'false'}
+      >
+        <span class="profile-name">{option.profile}</span>
+        <span class="profile-hint">{option.hint}</span>
+      </button>
+    ))
+  }
+</div>

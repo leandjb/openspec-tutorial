@@ -1,0 +1,51 @@
+---
+import type { RichText as RichTextBlock } from '../../content/guide/types';
+import type { GuidePhaseControl } from '../../lib/guide-view';
+import { formatPhasePosition } from '../../lib/guide-view';
+import RichText from './RichText.astro';
+
+interface Props {
+  readonly title: string;
+  readonly subtitle: RichTextBlock;
+  readonly optionalBadge: string;
+  readonly keyHints: readonly { readonly keys: readonly string[]; readonly label: string }[];
+  readonly controlsLabel: string;
+  readonly controls: readonly GuidePhaseControl[];
+}
+
+const { title, subtitle, optionalBadge, keyHints, controlsLabel, controls } = Astro.props;
+---
+
+<section class="flow-section" aria-labelledby="flow-title">
+  <h2 class="section-title" id="flow-title">{title}</h2>
+  <p class="section-sub"><RichText fragments={subtitle} /></p>
+  <div class="flow" role="group" aria-label={controlsLabel} data-phase-controls>
+    {
+      controls.map((control) => (
+        <button
+          type="button"
+          class="phase"
+          data-phase-control
+          data-phase-id={control.phase.id}
+          data-optional={control.phase.optional ? 'true' : undefined}
+          aria-current={control.selected ? 'step' : undefined}
+          hidden={!control.visible}
+        >
+          <span class="phase-position" data-phase-position>{formatPhasePosition(control.position)}</span>
+          <span class="phase-name">{control.phase.abbreviation}</span>
+          {control.phase.optional && <span class="phase-optional">{optionalBadge}</span>}
+        </button>
+      ))
+    }
+  </div>
+  <ul class="key-hints">
+    {
+      keyHints.map((hint) => (
+        <li>
+          {hint.keys.map((key) => <kbd>{key}</kbd>)}
+          <span>{hint.label}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>

@@ -1,0 +1,57 @@
+---
+import type { RichText as RichTextBlock } from '../../content/guide/types';
+import type { Profile } from '../../domain/guide';
+import RichText from './RichText.astro';
+
+interface RouteStep {
+  readonly label: string;
+  readonly optional: boolean;
+}
+
+interface RouteCard {
+  readonly title: string;
+  readonly when: RichTextBlock;
+  readonly note: RichTextBlock;
+  readonly profile: Profile;
+  readonly steps: readonly RouteStep[];
+}
+
+interface Props {
+  readonly title: string;
+  readonly subtitle: RichTextBlock;
+  readonly cards: readonly RouteCard[];
+}
+
+const { title, subtitle, cards } = Astro.props;
+---
+
+<section class="routes-section" aria-labelledby="routes-title">
+  <h2 class="section-title" id="routes-title">{title}</h2>
+  <p class="section-sub"><RichText fragments={subtitle} /></p>
+  <div class="routes-grid">
+    {
+      cards.map((card) => (
+        <article class="route-card">
+          <div class="route-card-head">
+            <div>
+              <h3 class="route-card-title">{card.title}</h3>
+              <p class="route-card-when"><RichText fragments={card.when} /></p>
+            </div>
+            <span class="profile-badge">{card.profile}</span>
+          </div>
+          <div class="pipeline">
+            {card.steps.map((step, index) => (
+              <Fragment>
+                {index > 0 && <span class="pipe-arrow" aria-hidden="true">→</span>}
+                <span class="pipe-step" data-optional={step.optional ? 'true' : undefined}>
+                  <code>{step.label}</code>
+                </span>
+              </Fragment>
+            ))}
+          </div>
+          <p class="route-card-note"><RichText fragments={card.note} /></p>
+        </article>
+      ))
+    }
+  </div>
+</section>

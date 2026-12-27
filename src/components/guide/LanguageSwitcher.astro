@@ -1,0 +1,21 @@
+---
+import type { LocaleSwitcherItem } from '../../lib/localized-routes';
+
+interface Props {
+  readonly label: string;
+  readonly items: readonly LocaleSwitcherItem[];
+}
+
+const { label, items } = Astro.props;
+---
+
+<nav class="locale-switcher" aria-label={label}>
+  <span class="locale-switcher-label">{label}</span>
+  {
+    items.map((item) => (
+      <a class="locale-option" href={item.href} aria-current={item.current ? 'page' : undefined} lang={item.locale.htmlLang}>
+        {item.locale.label}
+      </a>
+    ))
+  }
+</nav>

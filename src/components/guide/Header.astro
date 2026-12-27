@@ -1,0 +1,26 @@
+---
+import type { HeaderTitleLine, RichText as RichTextBlock } from '../../content/guide/types';
+import RichText from './RichText.astro';
+
+interface Props {
+  readonly eyebrow: string;
+  readonly titleLines: readonly HeaderTitleLine[];
+  readonly lede: RichTextBlock;
+}
+
+const { eyebrow, titleLines, lede } = Astro.props;
+---
+
+<header class="guide-header">
+  <p class="eyebrow">{eyebrow}</p>
+  <h1>
+    {
+      titleLines.map((line) => (
+        <span class:list={['title-line', line.accent === 'none' ? null : `accent-${line.accent}`]}>
+          {line.text}
+        </span>
+      ))
+    }
+  </h1>
+  <p class="lede"><RichText fragments={lede} /></p>
+</header>

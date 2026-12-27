@@ -1,0 +1,130 @@
+---
+import type { RichText as RichTextBlock } from '../../content/guide/types';
+import type { DeltaOperation } from '../../domain/guide';
+import RichText from './RichText.astro';
+
+interface DeltaOperationView {
+  readonly operation: DeltaOperation;
+  readonly heading: string;
+  readonly title: string;
+  readonly description: RichTextBlock;
+  readonly warning?: RichTextBlock;
+}
+
+interface MergeRowView {
+  readonly operation: DeltaOperation;
+  readonly description: RichTextBlock;
+}
+
+interface FormatRuleView {
+  readonly number: string;
+  readonly body: RichTextBlock;
+  readonly warning?: string;
+}
+
+interface Props {
+  readonly title: string;
+  readonly subtitle: RichTextBlock;
+  readonly main: {
+    readonly title: string;
+    readonly path: string;
+    readonly description: RichTextBlock;
+    readonly sample: {
+      readonly filename: string;
+      readonly language: string;
+      readonly lines: readonly string[];
+    };
+  };
+  readonly delta: {
+    readonly title: string;
+    readonly path: string;
+    readonly description: RichTextBlock;
+    readonly operations: readonly DeltaOperationView[];
+  };
+  readonly merge: {
+    readonly label: string;
+    readonly rows: readonly MergeRowView[];
+  };
+  readonly format: {
+    readonly title: string;
+    readonly description: RichTextBlock;
+    readonly rules: readonly FormatRuleView[];
+  };
+}
+
+const { title, subtitle, main, delta, merge, format } = Astro.props;
+---
+
+<section class="spec-section" aria-labelledby="spec-title">
+  <h2 class="section-title" id="spec-title">{title}</h2>
+  <p class="section-sub"><RichText fragments={subtitle} /></p>
+
+  <div class="spec-subsection">
+    <h3 class="spec-subsection-title">
+      {main.title}
+      <span class="spec-subsection-path">{main.path}</span>
+    </h3>
+    <p class="spec-description"><RichText fragments={main.description} /></p>
+    <div class="codeblock">
+      <div class="codeblock-head">
+        <span class="codeblock-filename">{main.sample.filename}</span>
+        <span class="codeblock-language">{main.sample.language}</span>
+      </div>
+      <pre><code>{main.sample.lines.join('\n')}</code></pre>
+    </div>
+  </div>
+
+  <div class="spec-subsection">
+    <h3 class="spec-subsection-title">
+      {delta.title}
+      <span class="spec-subsection-path">{delta.path}</span>
+    </h3>
+    <p class="spec-description"><RichText fragments={delta.description} /></p>
+    <div class="delta-grid">
+      {
+        delta.operations.map((operation) => (
+          <article class="delta-card" data-operation={operation.operation}>
+            <p class="delta-operation">{operation.heading}</p>
+            <h4 class="delta-title">{operation.title}</h4>
+            <p class="delta-description"><RichText fragments={operation.description} /></p>
+            {operation.warning !== undefined && (
+              <p class="delta-warning"><RichText fragments={operation.warning} /></p>
+            )}
+          </article>
+        ))
+      }
+    </div>
+    <div class="merge-section">
+      <p class="merge-section-label">{merge.label}</p>
+      <ul class="merge-list">
+        {
+          merge.rows.map((row) => (
+            <li class="merge-row" data-operation={row.operation}>
+              <span class="merge-operation">{row.operation}</span>
+              <span class="merge-arrow" aria-hidden="true">→</span>
+              <span class="merge-description"><RichText fragments={row.description} /></span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="spec-subsection">
+    <h3 class="spec-subsection-title">{format.title}</h3>
+    <p class="spec-description"><RichText fragments={format.description} /></p>
+    <ol class="format-rules">
+      {
+        format.rules.map((rule) => (
+          <li>
+            <span class="format-rule-number">{rule.number}</span>
+            <span class="format-rule-body">
+              <RichText fragments={rule.body} />
+              {rule.warning !== undefined && <span class="format-rule-warning">{rule.warning}</span>}
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

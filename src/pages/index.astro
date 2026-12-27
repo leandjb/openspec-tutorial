@@ -1,0 +1,16 @@
+---
+import GuidePage from '../components/guide/GuidePage.astro';
+import { translate } from '../content/guide/catalog';
+import { DEFAULT_LOCALE } from '../content/guide/locales';
+import { WorkflowGuide } from '../domain/guide';
+import { getLocalizedRoute } from '../lib/localized-routes';
+
+const route = getLocalizedRoute(DEFAULT_LOCALE.code);
+---
+
+<GuidePage
+  content={translate(DEFAULT_LOCALE.code)}
+  guide={new WorkflowGuide()}
+  metadata={route.metadata}
+  languageSwitcherItems={route.languageSwitcher}
+/>

@@ -1,0 +1,67 @@
+---
+import type { PhaseContent, RichText as RichTextBlock } from '../../content/guide/types';
+import type { PhaseDefinition } from '../../domain/guide';
+import RichText from './RichText.astro';
+
+interface DetailPanel {
+  readonly phase: PhaseDefinition;
+  readonly content: PhaseContent;
+  readonly selected: boolean;
+}
+
+interface Props {
+  readonly regionLabel: string;
+  readonly metaLabels: {
+    readonly command: string;
+    readonly cli: string;
+    readonly kind: string;
+    readonly optional: string;
+    readonly required: string;
+    readonly unavailable: string;
+  };
+  readonly doesLabel: string;
+  readonly doesNotLabel: string;
+  readonly panels: readonly DetailPanel[];
+}
+
+const { regionLabel, metaLabels, doesLabel, doesNotLabel, panels } = Astro.props;
+---
+
+<div class="phase-detail" role="region" aria-label={regionLabel} data-phase-panels>
+  {
+    panels.map((panel) => (
+      <article class="detail-card" data-phase-panel data-phase-id={panel.phase.id} hidden={!panel.selected}>
+        <dl class="detail-meta">
+          <div class="detail-meta-item">
+            <dt>{metaLabels.command}</dt>
+            <dd><code>{panel.phase.command.canonical ?? metaLabels.unavailable}</code></dd>
+          </div>
+          <div class="detail-meta-item">
+            <dt>{metaLabels.cli}</dt>
+            <dd><code>{panel.phase.command.cli ?? metaLabels.unavailable}</code></dd>
+          </div>
+          <div class="detail-meta-item">
+            <dt>{metaLabels.kind}</dt>
+            <dd>{panel.phase.optional ? metaLabels.optional : metaLabels.required}</dd>
+          </div>
+        </dl>
+        <p class="detail-name">{panel.phase.abbreviation}</p>
+        <h3 class="detail-title">{panel.content.title}</h3>
+        <p class="detail-question">{panel.content.question}</p>
+        <p class="detail-description"><RichText fragments={panel.content.description} /></p>
+        <div class="detail-list-block">
+          <h4 class="detail-list-label does">{doesLabel}</h4>
+          <ul class="detail-list does">
+            {panel.content.does.map((item: RichTextBlock) => <li><RichText fragments={item} /></li>)}
+          </ul>
+        </div>
+        <div class="detail-list-block">
+          <h4 class="detail-list-label does-not">{doesNotLabel}</h4>
+          <ul class="detail-list does-not">
+            {panel.content.doesNot.map((item: RichTextBlock) => <li><RichText fragments={item} /></li>)}
+          </ul>
+        </div>
+      </article>
+    ))
+  }
+</div>

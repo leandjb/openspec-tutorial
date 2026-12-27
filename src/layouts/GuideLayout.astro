@@ -1,0 +1,34 @@
+---
+import type { GuideContent } from '../content/guide/types';
+
+interface AlternateLink {
+  readonly hrefLang: string;
+  readonly href: string;
+}
+
+interface Props {
+  readonly content: GuideContent;
+  readonly stylesheetHref: string;
+  readonly canonical: string;
+  readonly alternates: readonly AlternateLink[];
+}
+
+const { content, stylesheetHref, canonical, alternates } = Astro.props;
+---
+
+<!doctype html>
+<html lang={content.meta.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{content.meta.documentTitle}</title>
+    <meta name="description" content={content.meta.description} />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((alternate) => <link rel="alternate" hreflang={alternate.hrefLang} href={alternate.href} />)}
+    <link rel="stylesheet" href={stylesheetHref} />
+  </head>
+  <body>
+    <a class="skip-link" href="#guide-main">{content.accessibility.skipToContent}</a>
+    <slot />
+  </body>
+</html>

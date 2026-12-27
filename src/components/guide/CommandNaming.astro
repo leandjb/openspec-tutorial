@@ -1,0 +1,51 @@
+---
+import type { RichText as RichTextBlock } from '../../content/guide/types';
+import type { CommandSurface, PhaseDefinition } from '../../domain/guide';
+import RichText from './RichText.astro';
+
+interface Props {
+  readonly title: string;
+  readonly body: RichTextBlock;
+  readonly columns: {
+    readonly phase: string;
+    readonly canonical: string;
+    readonly surfaces: Readonly<Record<CommandSurface, string>>;
+  };
+  readonly unavailable: string;
+  readonly phases: readonly PhaseDefinition[];
+}
+
+const { title, body, columns, unavailable, phases } = Astro.props;
+const surfaces = Object.entries(columns.surfaces) as [CommandSurface, string][];
+const formFor = (phase: PhaseDefinition, surface: CommandSurface): string =>
+  phase.command.toolForms.find((toolForm) => toolForm.surface === surface)?.form ?? unavailable;
+---
+
+<section class="command-naming" aria-labelledby="command-naming-title">
+  <h2 class="section-title" id="command-naming-title">{title}</h2>
+  <p class="section-sub"><RichText fragments={body} /></p>
+  <table class="command-table">
+    <thead>
+      <tr>
+        <th scope="col">{columns.phase}</th>
+        <th scope="col">{columns.canonical}</th>
+        {surfaces.map(([, surfaceLabel]) => <th scope="col">{surfaceLabel}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        phases.map((phase) => (
+          <tr>
+            <th scope="row">{phase.abbreviation}</th>
+            <td><code>{phase.command.canonical ?? unavailable}</code></td>
+            {surfaces.map(([surface]) => (
+              <td>
+                <code>{formFor(phase, surface)}</code>
+              </td>
+            ))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</section>
