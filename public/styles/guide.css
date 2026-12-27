@@ -449,7 +449,7 @@ pre {
 
 .detail {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   gap: 24px;
   margin-bottom: 64px;
   align-items: start;
@@ -470,6 +470,12 @@ pre {
   border: 1px solid var(--border);
   padding: 32px;
   min-height: 480px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.detail-card code {
+  overflow-wrap: anywhere;
 }
 
 .detail-meta {
@@ -599,6 +605,7 @@ pre {
   background: var(--surface-raised);
   border: 1px solid var(--border);
   min-height: 480px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
 }
@@ -623,6 +630,8 @@ pre {
   padding: 20px;
   font-size: 12.5px;
   line-height: 1.85;
+  min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
   flex: 1;
 }
@@ -1158,11 +1167,6 @@ pre {
 
   .detail-card {
     padding: 20px 16px;
-    overflow-wrap: anywhere;
-  }
-
-  .detail-card code {
-    overflow-wrap: anywhere;
   }
 }
 
