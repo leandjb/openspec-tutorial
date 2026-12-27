@@ -1,0 +1,79 @@
+---
+import { OPENSPEC_COMPARISON } from '../../domain/guide';
+
+interface Props {
+  readonly content: {
+    readonly title: string;
+    readonly subtitle: string;
+    readonly regionLabel: string;
+    readonly columns: {
+      readonly aspect: string;
+      readonly legacy: string;
+      readonly current: string;
+    };
+    readonly workflowHeading: string;
+    readonly workflowNote: string;
+    readonly cliHeading: string;
+    readonly cliNote: string;
+    readonly migrationHeading: string;
+    readonly migrationNote: string;
+  };
+}
+
+const { content } = Astro.props;
+const comparison = OPENSPEC_COMPARISON;
+---
+
+<section class="version-comparison" aria-labelledby="version-comparison-title">
+  <h2 class="section-title" id="version-comparison-title">{content.title}</h2>
+  <p class="section-sub">{content.subtitle}</p>
+  <div class="table-scroll-region" role="region" aria-label={content.regionLabel} tabindex="0">
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th scope="col">{content.columns.aspect}</th>
+          <th scope="col">{content.columns.legacy}</th>
+          <th scope="col">{content.columns.current}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">{content.workflowHeading}</th>
+          <td>
+            {comparison.workflowMappings.map((mapping) => (
+              <code class="comparison-token">{mapping.slashCommand}</code>
+            ))}
+          </td>
+          <td>
+            {comparison.workflowMappings.map((mapping) => (
+              <code class="comparison-token">{mapping.skill}</code>
+            ))}
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">{content.cliHeading}</th>
+          <td>
+            {comparison.cli.deprecatedInLegacy.map((command) => (
+              <code class="comparison-token">{command}</code>
+            ))}
+          </td>
+          <td>
+            {comparison.cli.added.map((command) => (
+              <code class="comparison-token">{command}</code>
+            ))}
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">{content.migrationHeading}</th>
+          <td><code class="comparison-token">{comparison.migration.legacyPath}</code></td>
+          <td><code class="comparison-token">{comparison.migration.sharedPath}</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="comparison-notes">
+    <p>{content.workflowNote}</p>
+    <p>{content.cliNote}</p>
+    <p>{content.migrationNote}</p>
+  </div>
+</section>

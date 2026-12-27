@@ -308,8 +308,15 @@ pre {
   margin-bottom: 48px;
 }
 
+.table-scroll-region {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 .command-table {
   width: 100%;
+  min-width: 680px;
   border-collapse: collapse;
   font-size: 12.5px;
 }
@@ -1140,6 +1147,23 @@ pre {
   .merge-arrow {
     display: none;
   }
+
+  .wrap {
+    padding-inline: 16px;
+  }
+
+  .command-naming {
+    padding: 18px 16px;
+  }
+
+  .detail-card {
+    padding: 20px 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .detail-card code {
+    overflow-wrap: anywhere;
+  }
 }
 
 .format-rules {
@@ -1229,6 +1253,65 @@ pre {
   font-size: 11.5px;
   color: var(--ink-muted);
   line-height: 1.5;
+}
+
+/* ─────────────── VERSION COMPARISON ─────────────── */
+
+.version-comparison {
+  margin-top: 64px;
+  padding-top: 56px;
+  border-top: 1px solid var(--border);
+}
+
+.comparison-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  background: var(--surface-raised);
+  font-size: 12.5px;
+}
+
+.comparison-table th,
+.comparison-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+}
+
+.comparison-table thead th {
+  color: var(--ink-muted);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.comparison-table tbody th {
+  color: var(--ink-strong);
+  font-weight: 600;
+}
+
+.comparison-token {
+  display: inline-block;
+  margin: 2px 6px 2px 0;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.comparison-notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+@media (max-width: 700px) {
+  .comparison-notes {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ─────────────── FOOTER ─────────────── */

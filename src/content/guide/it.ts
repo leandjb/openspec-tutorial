@@ -61,6 +61,7 @@ export const IT_CONTENT: GuideContent = deepFreeze({
     phaseControls: 'Fasi del flusso di lavoro',
     phaseDetail: 'Dettaglio della fase selezionata',
     fileTree: 'File del progetto dopo la fase selezionata',
+    commandTable: 'Tabella dei nomi dei comandi',
   },
   localeSwitcher: {
     label: 'Lingua',
@@ -787,6 +788,22 @@ export const IT_CONTENT: GuideContent = deepFreeze({
         command: { kind: 'cli', commandId: 'config-profile' },
       },
     ],
+  },
+  versionComparison: {
+    title: 'OpenSpec 1.17.0 contro 2.4.2',
+    subtitle: 'Confronto tra versioni fisse: superfici del flusso, modifiche alla CLI e percorsi di migrazione.',
+    regionLabel: 'Tabella di confronto delle versioni OpenSpec',
+    columns: {
+      aspect: 'Aspetto',
+      legacy: 'OpenSpec 1.17.0',
+      current: 'OpenSpec 2.4.2',
+    },
+    workflowHeading: 'Comandi del flusso',
+    workflowNote: 'Gli slash command sono file di comando generati nella 1.x. Nella 2.0 vengono rimossi e sostituiti da skill; i flussi restano disponibili come skill, mentre la CLI terminale openspec viene mantenuta.',
+    cliHeading: 'CLI del terminale',
+    cliNote: 'OpenSpec 2.4.2 aggiunge openspec preset e openspec lifecycle. I comandi openspec experimental e openspec change list erano già deprecati nella 1.17.0.',
+    migrationHeading: 'Percorsi di agent e skill',
+    migrationNote: 'Per Antigravity, .agent è il percorso legacy e .agents/skills è il percorso condiviso delle skill di progetto. Gli aggiornamenti dalla 1.x usano openspec update. OpenSpec migra o rimuove i file legacy generati solo dopo aver scritto i sostituti e conserva per la revisione i file personalizzati o modificati. Nella 2.4.2, openspec init scrive le skill con ambito progetto in .agents/skills; i nuovi progetti usano per impostazione predefinita le skill globali.',
   },
   footer: {
     text: [text(versionLabel), text(' · sezionato, fase per fase · seleziona, premi, naviga')],

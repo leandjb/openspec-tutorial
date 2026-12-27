@@ -1,5 +1,6 @@
 export { CLI_COMMANDS } from './cli';
 export type { CliCommandId } from './cli';
+export { OPENSPEC_COMPARISON } from './comparison';
 export { resolveCommandText, resolveOriginText } from './commands';
 export type { CommandReference } from './commands';
 export { DELTA_OPERATIONS } from './delta';

@@ -61,6 +61,7 @@ export const PT_CONTENT: GuideContent = deepFreeze({
     phaseControls: 'Fases do fluxo de trabalho',
     phaseDetail: 'Detalhe da fase selecionada',
     fileTree: 'Arquivos do projeto após a fase selecionada',
+    commandTable: 'Tabela de nomes de comandos',
   },
   localeSwitcher: {
     label: 'Idioma',
@@ -787,6 +788,22 @@ export const PT_CONTENT: GuideContent = deepFreeze({
         command: { kind: 'cli', commandId: 'config-profile' },
       },
     ],
+  },
+  versionComparison: {
+    title: 'OpenSpec 1.17.0 versus 2.4.2',
+    subtitle: 'Comparação entre versões fixas: superfícies do fluxo, alterações da CLI e caminhos de migração.',
+    regionLabel: 'Tabela de comparação de versões do OpenSpec',
+    columns: {
+      aspect: 'Aspecto',
+      legacy: 'OpenSpec 1.17.0',
+      current: 'OpenSpec 2.4.2',
+    },
+    workflowHeading: 'Comandos do fluxo',
+    workflowNote: 'Os slash commands são arquivos de comando gerados na 1.x. Na 2.0 eles são removidos e substituídos por skills; os fluxos permanecem disponíveis como skills, enquanto a CLI terminal openspec é mantida.',
+    cliHeading: 'CLI do terminal',
+    cliNote: 'O OpenSpec 2.4.2 adiciona openspec preset e openspec lifecycle. Os comandos openspec experimental e openspec change list já estavam obsoletos na 1.17.0.',
+    migrationHeading: 'Caminhos de agente e skills',
+    migrationNote: 'No Antigravity, .agent é o caminho legado e .agents/skills é o caminho compartilhado de skills do projeto. Atualizações da 1.x usam openspec update. O OpenSpec migra ou remove arquivos gerados legados somente depois de escrever os substitutos e mantém arquivos personalizados ou editados para revisão. Na 2.4.2, openspec init escreve skills com escopo de projeto em .agents/skills; novos projetos usam skills globais por padrão.',
   },
   footer: {
     text: [text(versionLabel), text(' · dissecado, fase por fase · selecione, pressione, navegue')],

@@ -1,6 +1,6 @@
 {
   "name": "node",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "",
   "main": "index.js",
   "scripts": {
@@ -28,13 +28,13 @@
   "packageManager": "pnpm@12.31.0",
   "type": "module",
   "dependencies": {
-    "@fission-ai/openspec": "1.17.0"
+    "@fission-ai/openspec": "2.4.2"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "astro": "^7.5.3",
-    "happy-dom": "^21.0.4",
-    "typescript": "^6.0.3",
-    "vitest": "^5.1.2"
+    "@astrojs/check": "0.9.12",
+    "astro": "7.5.3",
+    "happy-dom": "21.0.4",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
   }
 }

@@ -5,6 +5,7 @@ import RichText from './RichText.astro';
 
 interface Props {
   readonly title: string;
+  readonly regionLabel: string;
   readonly body: RichTextBlock;
   readonly columns: {
     readonly phase: string;
@@ -15,7 +16,7 @@ interface Props {
   readonly phases: readonly PhaseDefinition[];
 }
 
-const { title, body, columns, unavailable, phases } = Astro.props;
+const { title, regionLabel, body, columns, unavailable, phases } = Astro.props;
 const surfaces = Object.entries(columns.surfaces) as [CommandSurface, string][];
 const formFor = (phase: PhaseDefinition, surface: CommandSurface): string =>
   phase.command.toolForms.find((toolForm) => toolForm.surface === surface)?.form ?? unavailable;
@@ -24,7 +25,8 @@ const formFor = (phase: PhaseDefinition, surface: CommandSurface): string =>
 <section class="command-naming" aria-labelledby="command-naming-title">
   <h2 class="section-title" id="command-naming-title">{title}</h2>
   <p class="section-sub"><RichText fragments={body} /></p>
-  <table class="command-table">
+  <div class="table-scroll-region" role="region" aria-label={regionLabel} tabindex="0">
+    <table class="command-table">
     <thead>
       <tr>
         <th scope="col">{columns.phase}</th>
@@ -47,5 +49,6 @@ const formFor = (phase: PhaseDefinition, surface: CommandSurface): string =>
         ))
       }
     </tbody>
-  </table>
+    </table>
+  </div>
 </section>

@@ -56,6 +56,7 @@ export const EN_CONTENT: GuideContent = deepFreeze({
     phaseControls: 'Workflow phases',
     phaseDetail: 'Selected phase detail',
     fileTree: 'Project files after the selected phase',
+    commandTable: 'Command naming table',
   },
   localeSwitcher: {
     label: 'Language',
@@ -783,6 +784,22 @@ export const EN_CONTENT: GuideContent = deepFreeze({
         command: { kind: 'cli', commandId: 'config-profile' },
       },
     ],
+  },
+  versionComparison: {
+    title: 'OpenSpec 1.17.0 vs 2.4.2',
+    subtitle: 'Fixed-release comparison: workflow surfaces, CLI changes, and migration paths.',
+    regionLabel: 'OpenSpec version comparison table',
+    columns: {
+      aspect: 'Aspect',
+      legacy: 'OpenSpec 1.17.0',
+      current: 'OpenSpec 2.4.2',
+    },
+    workflowHeading: 'Workflow commands',
+    workflowNote: 'Slash commands are generated 1.x command files. In 2.0 they are removed and replaced by skills; the slash-command workflows remain available as skills, while the terminal openspec CLI is retained.',
+    cliHeading: 'Terminal CLI',
+    cliNote: 'OpenSpec 2.4.2 adds openspec preset and openspec lifecycle. The openspec experimental and openspec change list commands were already deprecated in 1.17.0.',
+    migrationHeading: 'Agent and skills paths',
+    migrationNote: 'For Antigravity, .agent is the legacy path and .agents/skills is the shared project skills path. Upgrades from 1.x use openspec update. OpenSpec migrates or removes legacy generated files only after replacements are written, and retains custom or edited files for review. In 2.4.2, openspec init writes project-scope skills to .agents/skills; new projects use global skills by default.',
   },
   footer: {
     text: [text(versionLabel), text(' · dissected, phase by phase · select, press, navigate')],

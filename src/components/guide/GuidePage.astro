@@ -24,6 +24,7 @@ import PhaseDetail from './PhaseDetail.astro';
 import ProfileSelector from './ProfileSelector.astro';
 import RichText from './RichText.astro';
 import SpecGuide from './SpecGuide.astro';
+import VersionComparison from './VersionComparison.astro';
 
 interface Props {
   readonly content: GuideContent;
@@ -133,6 +134,7 @@ const cheatsheetItems = content.cheatsheet.items.map((item) => ({
       />
       <CommandNaming
         title={content.commandNaming.title}
+        regionLabel={content.accessibility.commandTable}
         body={content.commandNaming.body}
         columns={content.commandNaming.columns}
         unavailable={content.commandNaming.unavailable}
@@ -192,6 +194,7 @@ const cheatsheetItems = content.cheatsheet.items.map((item) => ({
         subtitle={content.cheatsheet.subtitle}
         items={cheatsheetItems}
       />
+      <VersionComparison content={content.versionComparison} />
     </main>
     <footer class="guide-footer"><RichText fragments={content.footer.text} /></footer>
   </div>

@@ -65,6 +65,7 @@ export interface GuideContent {
     readonly phaseControls: string;
     readonly phaseDetail: string;
     readonly fileTree: string;
+    readonly commandTable: string;
   };
   readonly localeSwitcher: {
     readonly label: string;
@@ -166,6 +167,22 @@ export interface GuideContent {
     readonly title: string;
     readonly subtitle: string;
     readonly items: readonly CheatsheetItemContent[];
+  };
+  readonly versionComparison: {
+    readonly title: string;
+    readonly subtitle: string;
+    readonly regionLabel: string;
+    readonly columns: {
+      readonly aspect: string;
+      readonly legacy: string;
+      readonly current: string;
+    };
+    readonly workflowHeading: string;
+    readonly workflowNote: string;
+    readonly cliHeading: string;
+    readonly cliNote: string;
+    readonly migrationHeading: string;
+    readonly migrationNote: string;
   };
   readonly footer: {
     readonly text: RichText;
